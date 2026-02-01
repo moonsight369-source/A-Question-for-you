@@ -1,0 +1,106 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: pink;
+    position: relative;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 24px;
+    max-width: 520px;
+    margin: 30px;
+}
+
+.container .tenor-gif-embed {
+    width: 100%;
+    max-width: 278px;
+    margin: 0 auto;
+}
+
+.container .tenor-gif-embed iframe,
+.container .tenor-gif-embed img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+
+.container .btn {
+    display: flex;
+    gap: 25px;
+}
+
+.btn a {
+    text-decoration: none;
+    color: #111;
+    background-color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0.5rem 1rem 3rem rgba(0,0,0,0.3);
+    min-width: 60px;
+    min-height: 44px; /* touch target */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* make the moving No button respond to pointer events reliably */
+#move-random {
+    touch-action: none;
+    -ms-touch-action: none;
+}
+
+.exit-btn {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    text-decoration: none;
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 20px;
+    padding: 8px 12px;
+    opacity: 0.65;
+    transition: opacity 200ms ease;
+    border: 2px solid rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exit-btn:hover {
+    opacity: 1;
+    border-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Focus styles for keyboard users */
+.btn a:focus-visible {
+    outline: 3px solid rgba(0,0,0,0.12);
+    box-shadow: 0 0 0 4px rgba(0,0,0,0.06);
+    transform: translateZ(0);
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .btn a { transition: none !important; }
+}
+
+/* slightly larger targets on small screens */
+@media (max-width: 480px) {
+    .btn a { padding: 14px 22px; min-width: 64px; }
+    .exit-btn { top: 8px; right: 8px; padding: 6px 10px; font-size: 18px; }
+}
